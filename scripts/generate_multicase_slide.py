@@ -18,7 +18,7 @@ import matplotlib.patches as patches
 import numpy as np
 
 # ─── 1. Load Data ─────────────────────────────────────────────────────────────
-ROOT = Path(r"E:\Medagentx")
+ROOT = Path(__file__).resolve().parent.parent
 JSON_PATH = ROOT / "outputs" / "reports" / "multicase_benchmark_report.json"
 
 if not JSON_PATH.exists():

@@ -41,7 +41,7 @@ except ImportError:
 # ─── Paths ───────────────────────────────────────────────────────────────────
 case_id = sys.argv[1] if len(sys.argv) > 1 else "DUKE_001"
 
-PROJECT_ROOT   = Path(r"E:\Medagentx")
+PROJECT_ROOT   = Path(__file__).resolve().parent.parent
 REPORT_JSON    = PROJECT_ROOT / "outputs" / "real_inference" / case_id / "inference_report.json"
 OVERLAY_IMAGE  = PROJECT_ROOT / "outputs" / "real_inference" / "figures" / f"{case_id}_0000.nii_overlay.png"
 OUTPUT_PATH    = PROJECT_ROOT / "outputs" / "reports" / f"MedAgentX_Presentation_{case_id}.pptx"

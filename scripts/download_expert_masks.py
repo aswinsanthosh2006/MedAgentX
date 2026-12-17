@@ -3,7 +3,8 @@ import synapseutils
 from pathlib import Path
 from getpass import getpass
 
-DEST = Path('E:/Medagentx/data/raw/MAMA-MIA/segmentations/expert')
+ROOT = Path(__file__).resolve().parent.parent
+DEST = ROOT / 'data' / 'raw' / 'MAMA-MIA' / 'segmentations' / 'expert'
 DEST.mkdir(parents=True, exist_ok=True)
 
 print(f'Dataset destination: {DEST}')

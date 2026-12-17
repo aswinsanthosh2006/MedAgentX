@@ -1,7 +1,7 @@
 # MedAgent-X Technical Inference Report
 
 **Case ID:** synthetic_baseline
-**Timestamp:** 2026-10-10 17:05:24
+**Timestamp:** 2026-12-17 20:12:50
 **Target Device:** NVIDIA RTX 3050 (6GB VRAM) 
 
 ## 1. Quality Assessment (QA)
@@ -10,10 +10,10 @@
 - **Spacing:** [np.float32(0.8), np.float32(0.8), np.float32(1.1)]
 
 ## 2. Hardware Telemetry
-- **Duration (sec):** 15.767
+- **Duration (sec):** 13.738
 - **Peak VRAM (MB):** None
-- **CPU %:** 55.7
-- **RAM %:** 74.1
+- **CPU %:** 18.5
+- **RAM %:** 90.1
 
 ## 3. Evaluation Metrics
 - **Dice:** 1.0000

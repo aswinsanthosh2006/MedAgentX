@@ -1,7 +1,7 @@
 MedAgent-X synthetic pipeline completed successfully.
-Input: E:\Medagentx\data\raw\synthetic\synthetic_mri.nii.gz
-Ground truth: E:\Medagentx\data\raw\synthetic\synthetic_gt.nii.gz
-Prediction: E:\Medagentx\data\predictions\synthetic\synthetic_prediction.nii.gz
-Visualization: E:\Medagentx\outputs\figures\synthetic_overlay.png
-Elapsed seconds: 15.767
+Input: F:\Medagentx\data\raw\synthetic\synthetic_mri.nii.gz
+Ground truth: F:\Medagentx\data\raw\synthetic\synthetic_gt.nii.gz
+Prediction: F:\Medagentx\data\predictions\synthetic\synthetic_prediction.nii.gz
+Visualization: F:\Medagentx\outputs\figures\synthetic_overlay.png
+Elapsed seconds: 13.738
 Metrics: {"dice": 1.0, "iou": 1.0, "precision": 1.0, "recall": 1.0, "sensitivity": 1.0, "specificity": 1.0, "predicted_volume_cm3": 7.535616597175598, "ground_truth_volume_cm3": 7.535616597175598, "volume_difference_cm3": 0.0}

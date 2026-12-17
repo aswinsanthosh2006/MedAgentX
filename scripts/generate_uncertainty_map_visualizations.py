@@ -22,7 +22,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from matplotlib.patches import Patch
 
-ROOT = Path(r"E:\Medagentx")
+ROOT = Path(__file__).resolve().parent.parent
 
 # Styling constants
 BG_DARK    = "#0A111D"

@@ -17,15 +17,15 @@ def main():
     print(f"=== MedAgent-X Real Inference Demo ({case_id}, Phase: {phase_suffix}) ===")
     
     # 1. Define inputs
-    original_mri_path = Path(rf"E:\Medagentx\data\raw\MAMA-MIA\images\{case_id}\{case_id}_{phase_suffix}.nii.gz")
-    original_mask_path = Path(rf"E:\Medagentx\data\raw\MAMA-MIA\segmentations\expert\{case_id}.nii.gz")
+    original_mri_path = ROOT / "data" / "raw" / "MAMA-MIA" / "images" / case_id / f"{case_id}_{phase_suffix}.nii.gz"
+    original_mask_path = ROOT / "data" / "raw" / "MAMA-MIA" / "segmentations" / "expert" / f"{case_id}.nii.gz"
     
     if not original_mri_path.exists():
         print(f"[FAIL] Missing input MRI: {original_mri_path}")
         return
 
     # 2. Setup output directories and nnU-Net compatible filenames
-    output_dir = Path(rf"E:\Medagentx\outputs\real_inference\{case_id}")
+    output_dir = ROOT / "outputs" / "real_inference" / case_id
     output_dir.mkdir(parents=True, exist_ok=True)
     
     # nnU-Net strictly requires inputs to end with _0000.nii.gz to identify channel 0
@@ -43,7 +43,7 @@ def main():
         print(f"Found Expert Mask: {original_mask_path.name}")
 
     # 4. Run Pipeline via Coordinator
-    model_dir = Path(r"E:\Medagentx\models\nnunet\full_image_dce_mri_tumor_segmentation")
+    model_dir = ROOT / "models" / "nnunet" / "full_image_dce_mri_tumor_segmentation"
     coordinator = RuleCoordinator(model_dir=str(model_dir), mode="real", save_probabilities=True)
     
     print("\nStarting pipeline execution...")

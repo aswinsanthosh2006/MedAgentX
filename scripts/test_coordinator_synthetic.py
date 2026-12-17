@@ -11,8 +11,8 @@ def main():
     print("=== MedAgent-X Synthetic Pipeline Test ===")
     
     # 1. Define inputs
-    synthetic_mri_path = Path(r"E:\Medagentx\data\raw\synthetic\synthetic_mri.nii.gz")
-    synthetic_gt_path = Path(r"E:\Medagentx\data\raw\synthetic\synthetic_gt.nii.gz")
+    synthetic_mri_path = ROOT / "data" / "raw" / "synthetic" / "synthetic_mri.nii.gz"
+    synthetic_gt_path = ROOT / "data" / "raw" / "synthetic" / "synthetic_gt.nii.gz"
     
     if not synthetic_mri_path.exists():
         print(f"[FAIL] Missing synthetic MRI: {synthetic_mri_path}")
@@ -20,7 +20,7 @@ def main():
         return
 
     # 2. Setup output directories
-    output_dir = Path(r"E:\Medagentx\outputs\synthetic_inference")
+    output_dir = ROOT / "outputs" / "synthetic_inference"
     output_dir.mkdir(parents=True, exist_ok=True)
     
     inference_output_pred = output_dir / "synthetic_prediction.nii.gz"

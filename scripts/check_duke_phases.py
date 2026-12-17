@@ -4,7 +4,7 @@ import numpy as np
 import nibabel as nib
 
 def analyze_case_phases(case_id: str):
-    root = Path(r"E:\Medagentx")
+    root = Path(__file__).resolve().parent.parent
     img_dir = root / "data" / "raw" / "MAMA-MIA" / "images" / case_id
     gt_path = root / "data" / "raw" / "MAMA-MIA" / "segmentations" / "expert" / f"{case_id}.nii.gz"
 

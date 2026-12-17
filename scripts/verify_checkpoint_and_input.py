@@ -124,13 +124,14 @@ def main():
     print("MedAgent-X Priority 0 Verification Diagnostic")
     print("==================================================")
     
-    model_dir = r"E:\Medagentx\models\nnunet\full_image_dce_mri_tumor_segmentation"
+    root = pathlib.Path(__file__).resolve().parent.parent
+    model_dir = str(root / "models" / "nnunet" / "full_image_dce_mri_tumor_segmentation")
     inspect_plans_and_dataset(model_dir)
     
     checkpoint_0 = os.path.join(model_dir, "fold_0", "checkpoint_final.pth")
     ckpt_res = inspect_checkpoint(checkpoint_0)
     
-    mama_mia_dir = r"E:\Medagentx\data\raw\MAMA-MIA"
+    mama_mia_dir = str(root / "data" / "raw" / "MAMA-MIA")
     inspect_mama_mia_data(mama_mia_dir)
 
     print("\n==================================================")

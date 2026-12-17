@@ -1,6 +1,6 @@
 {
     "case_id": "synthetic_baseline",
-    "timestamp": "2026-10-10 17:05:24",
+    "timestamp": "2026-12-17 20:12:50",
     "qa": {
         "status": "PASS",
         "shape": [
@@ -16,12 +16,12 @@
         "errors": []
     },
     "telemetry": {
-        "duration_seconds": 15.767,
+        "duration_seconds": 13.738,
         "peak_vram_mb": null,
-        "cpu_percent": 55.7,
-        "ram_percent": 74.1,
-        "process_rss_mb": 170.62,
-        "ram_percent_before": 74.2,
+        "cpu_percent": 18.5,
+        "ram_percent": 90.1,
+        "process_rss_mb": 174.09,
+        "ram_percent_before": 90.7,
         "execution_device": "CPU",
         "note": "Synthetic threshold baseline; GPU/VRAM not used or measured."
     },
