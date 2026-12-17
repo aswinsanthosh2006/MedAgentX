@@ -25,6 +25,7 @@ class HardwareMonitor:
     def start(self):
         """Start tracking time and reset peak memory."""
         self.start_time = time.time()
+        psutil.cpu_percent(interval=None)  # Prime non-blocking CPU % measurement
         if _TORCH_AVAILABLE and _torch.cuda.is_available():
             _torch.cuda.reset_peak_memory_stats()
             self.start_vram = _torch.cuda.memory_allocated()

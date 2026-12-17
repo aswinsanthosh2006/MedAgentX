@@ -39,7 +39,7 @@ class TestMedAgentXCore(unittest.TestCase):
     def test_01_synthetic_mri_generation(self):
         self.assertTrue(self.mri_path.exists())
         self.assertTrue(self.gt_path.exists())
-        self.assertEqual(self.data.shape, (128, 128, 64))
+        self.assertEqual(self.data.shape, (256, 256, 96))
 
     def test_02_nifti_loading_and_saving(self):
         out_path = self.temp_path / "saved.nii.gz"
