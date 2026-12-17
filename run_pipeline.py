@@ -58,6 +58,9 @@ def main():
                     telemetry=result.get("telemetry") or {},
                     qa_report=result.get("qa_report") or {},
                     output_dir=workspace / "outputs" / "reports",
+                    uncertainty_summary=result.get("uncertainty_summary"),
+                    requires_human_review=result.get("requires_human_review", False),
+                    review_reasons=result.get("review_reasons", []),
                 )
         if failures:
             print(f"\nBatch completed with {failures} failed case(s).")
@@ -82,6 +85,9 @@ def main():
         telemetry=result.get("telemetry") or {},
         qa_report=result.get("qa_report") or {},
         output_dir=workspace / "outputs" / "reports",
+        uncertainty_summary=result.get("uncertainty_summary"),
+        requires_human_review=result.get("requires_human_review", False),
+        review_reasons=result.get("review_reasons", []),
     )
         
     print("\nPipeline completed successfully.")

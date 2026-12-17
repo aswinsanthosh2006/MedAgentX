@@ -44,7 +44,10 @@ class RuleCoordinator:
     """
 
     def __init__(self, model_dir=None, mode: str = "real",
-                 save_probabilities: bool = False):
+                 save_probabilities: bool = False,
+                 fold: int | str = 0,
+                 tile_step_size: float = 0.75,
+                 use_tta: bool = False):
         """
         Args:
             model_dir:          Path to the nnU-Net checkpoint folder.
@@ -54,10 +57,16 @@ class RuleCoordinator:
                                 run_with_probabilities() so that softmax
                                 outputs are available for entropy estimation.
                                 Adds ~600 MB per case to disk.
+            fold:               Fold index (0-4) or 'all' for 5-fold ensemble.
+            tile_step_size:     Sliding-window step size (default 0.75).
+            use_tta:            Enable test-time mirroring augmentation.
         """
         self.model_dir = model_dir
         self.mode = mode
         self.save_probabilities = save_probabilities
+        self.fold = fold
+        self.tile_step_size = tile_step_size
+        self.use_tta = use_tta
 
     def process_case(
         self,
@@ -76,7 +85,8 @@ class RuleCoordinator:
                 requires_human_review, review_reasons,
                 metrics, telemetry, viz_path, errors, warnings.
         """
-        case_id = Path(input_mri).stem
+        in_name = Path(input_mri).name
+        case_id = in_name[:-7] if in_name.endswith(".nii.gz") else Path(input_mri).stem
         print(f"=== RuleCoordinator: Processing {case_id} (mode={self.mode}) ===")
 
         result = {
@@ -142,7 +152,10 @@ class RuleCoordinator:
             if self.mode == "real":
                 from src.models.nnunet_wrapper import NnUnetSegmenter
                 segmenter = NnUnetSegmenter(
-                    model_dir=self.model_dir, fold=0
+                    model_dir=self.model_dir,
+                    fold=self.fold,
+                    tile_step_size=self.tile_step_size,
+                    use_tta=self.use_tta,
                 )
                 if self.save_probabilities:
                     # Write outputs to a directory; nnU-Net names files by case ID

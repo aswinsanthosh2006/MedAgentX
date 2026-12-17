@@ -17,13 +17,16 @@ class NnUnetSegmenter:
                                   downstream uncertainty estimation.
     """
 
-    def __init__(self, model_dir: str | Path, fold: int | str = "all"):
+    def __init__(self, model_dir: str | Path, fold: int | str = "all",
+                 tile_step_size: float = 0.75, use_tta: bool = False):
         """
         Args:
-            model_dir: Path to the nnU-Net checkpoint folder
-                       (e.g. models/nnunet/full_image_dce_mri_tumor_segmentation).
-            fold:      'all' for ensemble inference over all 5 folds, or an
-                       integer 0-4 for a single fold.
+            model_dir:      Path to the nnU-Net checkpoint folder
+                            (e.g. models/nnunet/full_image_dce_mri_tumor_segmentation).
+            fold:           'all' for ensemble inference over all 5 folds, or an
+                            integer 0-4 for a single fold.
+            tile_step_size: Sliding-window step size (e.g. 0.75 or 0.5).
+            use_tta:        Enable test-time mirroring augmentation.
         """
         self.model_dir = Path(model_dir)
         self.fold = (
@@ -33,6 +36,8 @@ class NnUnetSegmenter:
             if fold == "all"
             else fold
         )
+        self.tile_step_size = float(tile_step_size)
+        self.use_tta = bool(use_tta)
         self.predictor = None
 
     # ── Internal helper ────────────────────────────────────────────────────────
@@ -47,9 +52,9 @@ class NnUnetSegmenter:
             )
 
         predictor = nnUNetPredictor(
-            tile_step_size=0.75,
+            tile_step_size=self.tile_step_size,
             use_gaussian=True,
-            use_mirroring=False,   # TTA disabled to save VRAM and time
+            use_mirroring=self.use_tta,
             device=device,
             verbose=False,
             verbose_preprocessing=False,
