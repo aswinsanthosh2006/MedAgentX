@@ -1,0 +1,45 @@
+# Virtual Environments & Caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+pip-cache/
+synapse_cache/
+
+# Datasets & Medical Volumes
+data/raw/**
+data/processed/**
+data/predictions/**
+!data/**/.gitkeep
+*.nii
+*.nii.gz
+*.npz
+
+# Model Checkpoints & Mac Artifacts
+models/**/*.pth
+models/**/__MACOSX/
+models/**/.DS_Store
+
+# Generated Heavy Outputs
+outputs/real_inference/
+outputs/gpu_max_inference/
+outputs/scenarios/
+outputs/presentation/
+outputs/visualizations/
+outputs/preprocessing_demo/
+outputs/synthetic_inference/
+outputs/figures/*.png
+outputs/metrics/*.json
+*.pptx
+
+# Credentials & Secrets
+.env
+.env.*
+*.key
+*.pem
+*credentials*
+
+# System & IDE
+.vscode/
+.idea/
+.DS_Store

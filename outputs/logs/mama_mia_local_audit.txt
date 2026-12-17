@@ -1,0 +1,235 @@
+MEDAGENT-X DATASET AUDIT
+Workspace: E:\Medagentx
+Python: 3.11.9
+Started: 2026-10-10 08:20:10
+
+========================================================================
+MAMA-MIA LOCAL DATASET AUDIT
+========================================================================
+Dataset path: E:\Medagentx\data\raw\MAMA-MIA\images
+NIfTI files found: 7,601
+Total compressed size: 83.99 GB
+Deep gzip check: ENABLED
+Case folders containing NIfTI files: 1,445
+
+Files per case folder:
+  3 file(s): 199 case folder(s)
+  4 file(s): 170 case folder(s)
+  5 file(s): 132 case folder(s)
+  6 file(s): 944 case folder(s)
+
+Folders with all five numbered channels: 1,074
+Folders missing one or more expected channels: 371
+
+First 30 potentially incomplete case folders:
+  DUKE_002: missing channel(s) 0004
+  DUKE_005: missing channel(s) 0004
+  DUKE_009: missing channel(s) 0004
+  DUKE_010: missing channel(s) 0004
+  DUKE_012: missing channel(s) 0004
+  DUKE_019: missing channel(s) 0004
+  DUKE_021: missing channel(s) 0004
+  DUKE_028: missing channel(s) 0004
+  DUKE_045: missing channel(s) 0004
+  DUKE_046: missing channel(s) 0004
+  DUKE_048: missing channel(s) 0004
+  DUKE_051: missing channel(s) 0004
+  DUKE_057: missing channel(s) 0004
+  DUKE_059: missing channel(s) 0004
+  DUKE_061: missing channel(s) 0004
+  DUKE_071: missing channel(s) 0004
+  DUKE_082: missing channel(s) 0004
+  DUKE_086: missing channel(s) 0004
+  DUKE_097: missing channel(s) 0004
+  DUKE_103: missing channel(s) 0003, 0004
+  DUKE_104: missing channel(s) 0004
+  DUKE_114: missing channel(s) 0004
+  DUKE_116: missing channel(s) 0004
+  DUKE_117: missing channel(s) 0004
+  DUKE_132: missing channel(s) 0004
+  DUKE_137: missing channel(s) 0004
+  DUKE_141: missing channel(s) 0004
+  DUKE_142: missing channel(s) 0004
+  DUKE_144: missing channel(s) 0004
+  DUKE_156: missing channel(s) 0004
+
+Candidate-case inspection:
+
+  DUKE_001:
+    Files found: 5
+    Numbered channels present: ['0000', '0001', '0002', '0003', '0004']
+    Missing expected channels: None
+    DUKE_001_0000.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.80357, 0.80357, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_001_0001.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.80357, 0.80357, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_001_0002.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.80357, 0.80357, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_001_0003.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.80357, 0.80357, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_001_0004.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.80357, 0.80357, 1.1)
+      Orientation: ('L', 'A', 'I')
+    All valid shapes match: True
+    All valid affines match: True
+
+  DUKE_002:
+    Files found: 4
+    Numbered channels present: ['0000', '0001', '0002', '0003']
+    Missing expected channels: ['0004']
+    DUKE_002_0000.nii.gz: OK
+      Shape: (512, 512, 142)
+      Spacing: (0.5859, 0.5859, 1.3)
+      Orientation: ('L', 'A', 'I')
+    DUKE_002_0001.nii.gz: OK
+      Shape: (512, 512, 142)
+      Spacing: (0.5859, 0.5859, 1.3)
+      Orientation: ('L', 'A', 'I')
+    DUKE_002_0002.nii.gz: OK
+      Shape: (512, 512, 142)
+      Spacing: (0.5859, 0.5859, 1.3)
+      Orientation: ('L', 'A', 'I')
+    DUKE_002_0003.nii.gz: OK
+      Shape: (512, 512, 142)
+      Spacing: (0.5859, 0.5859, 1.3)
+      Orientation: ('L', 'A', 'I')
+    All valid shapes match: True
+    All valid affines match: True
+
+  DUKE_005:
+    Files found: 4
+    Numbered channels present: ['0000', '0001', '0002', '0003']
+    Missing expected channels: ['0004']
+    DUKE_005_0000.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.78125, 0.78125, 1.0)
+      Orientation: ('L', 'A', 'I')
+    DUKE_005_0001.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.78125, 0.78125, 1.0)
+      Orientation: ('L', 'A', 'I')
+    DUKE_005_0002.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.78125, 0.78125, 1.0)
+      Orientation: ('L', 'A', 'I')
+    DUKE_005_0003.nii.gz: OK
+      Shape: (448, 448, 160)
+      Spacing: (0.78125, 0.78125, 1.0)
+      Orientation: ('L', 'A', 'I')
+    All valid shapes match: True
+    All valid affines match: True
+
+  DUKE_009:
+    Files found: 4
+    Numbered channels present: ['0000', '0001', '0002', '0003']
+    Missing expected channels: ['0004']
+    DUKE_009_0000.nii.gz: OK
+      Shape: (512, 512, 156)
+      Spacing: (0.6641, 0.6641, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_009_0001.nii.gz: OK
+      Shape: (512, 512, 156)
+      Spacing: (0.6641, 0.6641, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_009_0002.nii.gz: OK
+      Shape: (512, 512, 156)
+      Spacing: (0.6641, 0.6641, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_009_0003.nii.gz: OK
+      Shape: (512, 512, 156)
+      Spacing: (0.6641, 0.6641, 1.1)
+      Orientation: ('L', 'A', 'I')
+    All valid shapes match: True
+    All valid affines match: True
+
+  DUKE_010:
+    Files found: 4
+    Numbered channels present: ['0000', '0001', '0002', '0003']
+    Missing expected channels: ['0004']
+    DUKE_010_0000.nii.gz: OK
+      Shape: (512, 512, 146)
+      Spacing: (0.6641, 0.6641, 1.0)
+      Orientation: ('L', 'A', 'I')
+    DUKE_010_0001.nii.gz: OK
+      Shape: (512, 512, 146)
+      Spacing: (0.6641, 0.6641, 1.0)
+      Orientation: ('L', 'A', 'I')
+    DUKE_010_0002.nii.gz: OK
+      Shape: (512, 512, 146)
+      Spacing: (0.6641, 0.6641, 1.0)
+      Orientation: ('L', 'A', 'I')
+    DUKE_010_0003.nii.gz: OK
+      Shape: (512, 512, 146)
+      Spacing: (0.6641, 0.6641, 1.0)
+      Orientation: ('L', 'A', 'I')
+    All valid shapes match: True
+    All valid affines match: True
+
+  DUKE_019:
+    Files found: 4
+    Numbered channels present: ['0000', '0001', '0002', '0003']
+    Missing expected channels: ['0004']
+    DUKE_019_0000.nii.gz: OK
+      Shape: (320, 320, 160)
+      Spacing: (1.0625, 1.0625, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_019_0001.nii.gz: OK
+      Shape: (320, 320, 160)
+      Spacing: (1.0625, 1.0625, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_019_0002.nii.gz: OK
+      Shape: (320, 320, 160)
+      Spacing: (1.0625, 1.0625, 1.1)
+      Orientation: ('L', 'A', 'I')
+    DUKE_019_0003.nii.gz: OK
+      Shape: (320, 320, 160)
+      Spacing: (1.0625, 1.0625, 1.1)
+      Orientation: ('L', 'A', 'I')
+    All valid shapes match: True
+    All valid affines match: True
+
+Deep gzip integrity check:
+Checking 21 files from 5 sorted case folders.
+  Progress: 10/21 | valid=10 | failed=0
+  Progress: 20/21 | valid=20 | failed=0
+  Progress: 21/21 | valid=21 | failed=0
+Deep gzip result: valid=21, failed=0
+
+========================================================================
+NNUNET MODEL AUDIT
+========================================================================
+Model path: E:\Medagentx\models\nnunet\full_image_dce_mri_tumor_segmentation
+
+dataset.json:
+  Name: None
+  Channels: {'0': 'T1'}
+  Labels: {'background': 0, 'tumor': 1}
+  numTraining: 6941
+  File ending: .nii.gz
+
+plans.json:
+  Dataset name: Dataset105_full_image
+  Plans name: nnUNetPlans
+  Configurations: ['2d', '3d_fullres']
+  2d: patch_size=[192, 192], spacing=[1.0, 1.0]
+  3d_fullres: patch_size=[128, 128, 128], spacing=[1.0, 1.0, 1.0]
+
+Fold/checkpoint files:
+  fold_0: FOUND (239.46 MB)
+  fold_1: FOUND (239.46 MB)
+  fold_2: FOUND (239.46 MB)
+  fold_3: FOUND (239.46 MB)
+  fold_4: FOUND (239.46 MB)
+
+Important: This script does not load model weights or run inference. Dataset channel semantics must be verified against the dataset documentation and model training setup.
+
+Elapsed time: 25.6 seconds
