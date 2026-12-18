@@ -1,0 +1,55 @@
+{
+    "case_id": "DUKE_001",
+    "mode": "maximum_gpu_ensemble",
+    "configuration": {
+        "folds_ensembled": [
+            0
+        ],
+        "test_time_augmentation": false,
+        "tile_step_size": 0.5,
+        "ampere_tf32": true
+    },
+    "status": "SUCCESS",
+    "qa_checks": {
+        "file_readable": true,
+        "dimensions_valid": true,
+        "spacing_valid": true,
+        "finite_values": true,
+        "non_empty": true,
+        "affine_valid": true
+    },
+    "intensity_stats": {
+        "min": 0.0,
+        "max": 598.0,
+        "mean": 26.80904769897461,
+        "std": 31.692251205444336,
+        "nonzero_mean": 27.312782287597656,
+        "nonzero_voxels": 31520381
+    },
+    "uncertainty": {
+        "source": "5_fold_ensemble_probabilities",
+        "mean_entropy": 0.00014539809490088373,
+        "mean_entropy_in_tumor": 0.1414145827293396,
+        "high_entropy_fraction": 9.466677295918367e-05,
+        "entropy_map": "F:\\Medagentx\\outputs\\gpu_max_inference\\DUKE_001\\uncertainty_map.nii.gz"
+    },
+    "requires_human_review": false,
+    "review_reasons": [],
+    "metrics": {
+        "dice": 0.8708122582564712,
+        "iou": 0.7711846543001686,
+        "precision": 0.7844125214408233,
+        "recall": 0.9786010431991441,
+        "sensitivity": 0.9786010431991441,
+        "specificity": 0.9999373620996722,
+        "predicted_volume_cm3": 6.62567509803921,
+        "ground_truth_volume_cm3": 5.3109104532632045,
+        "volume_difference_cm3": 1.3147646447760053
+    },
+    "telemetry": {
+        "duration_seconds": 67.44,
+        "cpu_percent": 21.4,
+        "ram_percent": 72.1,
+        "peak_vram_mb": 1740.82
+    }
+}

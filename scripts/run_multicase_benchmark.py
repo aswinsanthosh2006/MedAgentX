@@ -64,13 +64,29 @@ def main():
     reports_dir = ROOT / "outputs" / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     
-    # Filter cases if arguments provided
+    # Filter or build cases from CLI arguments
     requested_cases = sys.argv[1:]
     if requested_cases:
-        cases_to_run = [c for c in BENCHMARK_CASES if c["case_id"] in requested_cases]
-        if not cases_to_run:
-            # Custom case passed
-            cases_to_run = [{"case_id": cid, "phase": "0002", "cohort": "Custom", "description": "User requested", "expected_behavior": "Evaluation"} for cid in requested_cases]
+        by_id = {c["case_id"]: c for c in BENCHMARK_CASES}
+        cases_to_run = []
+        for cid in requested_cases:
+            if cid in by_id:
+                cases_to_run.append(by_id[cid])
+            else:
+                prefix = cid.split("_")[0]
+                cohort_map = {
+                    "DUKE": "Duke University Hospital",
+                    "ISPY1": "I-SPY 1 Trial (External Hospital)",
+                    "ISPY2": "I-SPY 2 Trial",
+                    "NACT": "NACT Cohort",
+                }
+                cases_to_run.append({
+                    "case_id": cid,
+                    "phase": "0002",
+                    "cohort": cohort_map.get(prefix, "Custom"),
+                    "description": "Peak arterial enhancement (_0002)",
+                    "expected_behavior": "Cohort Evaluation",
+                })
     else:
         cases_to_run = BENCHMARK_CASES
 
@@ -184,7 +200,7 @@ def generate_markdown_report(results):
         "",
         "**Evaluation Environment:** NVIDIA GeForce RTX 3050 Laptop GPU (6,144 MB VRAM, Windows 11)  ",
         "**Model Framework:** nnU-Net v2 (`Dataset105_full_image`, `3d_fullres`, Fold 0)  ",
-        "**Gating Mechanisms:** 6-Point Structural QA Gate + Shannon Predictive Entropy Triage ($\tau = 0.30$)  ",
+        r"**Gating Mechanisms:** 6-Point Structural QA Gate + Shannon Predictive Entropy Triage ($\tau = 0.30$)  ",
         "",
         "---",
         "",
