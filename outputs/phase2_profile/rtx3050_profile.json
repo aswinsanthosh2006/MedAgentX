@@ -1,0 +1,85 @@
+{
+  "hardware": {
+    "cpu_cores_physical": 6,
+    "cpu_cores_logical": 12,
+    "ram_total_gb": 15.19,
+    "ram_available_gb": 1.94,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "compute_capability": "8.6",
+    "vram_total_mb": 6143.5,
+    "vram_free_mb": 5161.0,
+    "bf16_supported": true,
+    "recommended_tier": 2
+  },
+  "profiles": [
+    {
+      "name": "Tier3_32_fp32_train",
+      "spatial": [
+        32,
+        32,
+        32
+      ],
+      "device": "cuda",
+      "precision": "fp32",
+      "train_step": true,
+      "status": "OK",
+      "params_M": 1.944,
+      "latency_ms": 2436.25,
+      "peak_alloc_mb": 55.92,
+      "peak_reserved_mb": 90.0,
+      "error": null
+    },
+    {
+      "name": "Tier2_64_bf16_ckpt_train",
+      "spatial": [
+        64,
+        64,
+        64
+      ],
+      "device": "cuda",
+      "precision": "bf16",
+      "train_step": true,
+      "status": "OK",
+      "params_M": 7.755,
+      "latency_ms": 1613.59,
+      "peak_alloc_mb": 335.66,
+      "peak_reserved_mb": 542.0,
+      "error": null
+    },
+    {
+      "name": "Tier2_64_fp16_eval",
+      "spatial": [
+        64,
+        64,
+        64
+      ],
+      "device": "cuda",
+      "precision": "fp16",
+      "train_step": false,
+      "status": "OK",
+      "params_M": 7.755,
+      "latency_ms": 992.01,
+      "peak_alloc_mb": 221.65,
+      "peak_reserved_mb": 250.0,
+      "error": null
+    },
+    {
+      "name": "Tier1_128_bf16_ckpt_eval",
+      "spatial": [
+        128,
+        128,
+        128
+      ],
+      "device": "cuda",
+      "precision": "bf16",
+      "train_step": false,
+      "status": "OK",
+      "params_M": 30.982,
+      "latency_ms": 889.12,
+      "peak_alloc_mb": 2717.08,
+      "peak_reserved_mb": 3036.0,
+      "error": null
+    }
+  ]
+}

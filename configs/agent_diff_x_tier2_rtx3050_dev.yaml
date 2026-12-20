@@ -1,0 +1,51 @@
+# AGENT-DIFF-X Tier 2 / RTX 3050 6 GB Development Configuration
+# NOTE: Modified dev configuration (NOT an exact Tier 1 Table VII reproduction).
+# Target Hardware: NVIDIA GeForce RTX 3050 6GB Laptop GPU (CC 8.6, 5.16 GB free idle)
+experiment:
+  name: agent_diff_x_tier2_rtx3050_dev
+  tier: 2
+  reproduction_status: tier2_dev_configuration_not_tier1_reproduction
+  seed: 42
+  dataset_note: "MAMA-MIA 3D DCE-MRI patch-based local dev/validation"
+
+model:
+  in_channels: 1
+  mask_channels: 1
+  num_classes: 2
+  channels: [32, 64, 128, 256]
+  mhsa_heads: 4
+  film_hidden_dim: 128
+  film_out_dim: 256
+  se_reduction: 16
+  wmsa_window_size: 4
+  dropout_p: 0.1
+  input_size: [64, 64, 64]
+  use_gradient_checkpointing: true
+
+diffusion:
+  num_timesteps: 200
+  sampler: ddim
+  schedule: cosine_offset # Safer near t=0/T for 200-step DDIM
+  lambda_seg: 1.0
+  lambda_ce: 0.1
+
+uncertainty:
+  mc_passes: 5
+  epistemic_mode: bald # Extension comparison vs paper_eq7
+
+training:
+  epochs: 15 # Small-scale dev sanity training only; full 150 epochs on Tier 1 GPU
+  batch_size: 1
+  grad_accum_steps: 8 # Effective batch size = 8 (engineering optimization)
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  scheduler: cosine
+  warmup_epochs: 2
+  precision: bf16 # Ampere CC 8.6 supports native BF16 (more stable than FP16)
+
+hardware:
+  device: cuda
+  power_budget_watts: 75.0
+  latency_target_seconds: 3.0
+  memory_budget_gb: 6.0

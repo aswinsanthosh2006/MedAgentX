@@ -1,0 +1,49 @@
+# Faithful AGENT-DIFF-X Tier 3 Edge Configuration (Paper Table V & Table VI)
+# Target Hardware: CPU-only or Mobile NPU (<4 GB RAM, <10 W)
+experiment:
+  name: agent_diff_x_tier3_edge
+  tier: 3
+  reproduction_status: faithful_architecture_tier3
+  seed: 42
+
+model:
+  in_channels: 1
+  mask_channels: 1
+  num_classes: 2
+  channels: [16, 32, 64, 128]
+  mhsa_heads: 2
+  film_hidden_dim: 64
+  film_out_dim: 128
+  se_reduction: 16
+  wmsa_window_size: 2
+  dropout_p: 0.1
+  input_size: [32, 32, 32]
+  use_gradient_checkpointing: true
+
+diffusion:
+  num_timesteps: 50
+  sampler: ddim
+  schedule: cosine_offset
+  lambda_seg: 1.0
+  lambda_ce: 0.1
+
+uncertainty:
+  mc_passes: 3
+  epistemic_mode: paper_eq7
+
+training:
+  epochs: 50
+  batch_size: 1
+  grad_accum_steps: 8
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  scheduler: cosine
+  warmup_epochs: 3
+  precision: fp32
+
+hardware:
+  device: cpu
+  power_budget_watts: 10.0
+  latency_target_seconds: 5.0
+  memory_budget_gb: 4.0

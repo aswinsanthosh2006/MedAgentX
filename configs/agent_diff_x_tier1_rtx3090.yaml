@@ -1,0 +1,50 @@
+# Faithful AGENT-DIFF-X Tier 1 Configuration (Paper Table V & Table VI)
+# Target Hardware: NVIDIA RTX 3090 / 4090 (24 GB VRAM) or Quadro GV100 (32 GB)
+experiment:
+  name: agent_diff_x_tier1_faithful
+  tier: 1
+  reproduction_status: faithful_architecture_table_v_vi
+  seed: 42
+  dataset_note: "MAMA-MIA 3D DCE-MRI (paper Kaggle URL lacks 3D volumes/masks)"
+
+model:
+  in_channels: 1 # Unspecified in paper; set to 3 or 4 for multi-phase MAMA-MIA
+  mask_channels: 1
+  num_classes: 2
+  channels: [64, 128, 256, 512]
+  mhsa_heads: 8
+  film_hidden_dim: 256
+  film_out_dim: 512
+  se_reduction: 16
+  wmsa_window_size: 4 # Paper-unspecified; configurable
+  dropout_p: 0.1 # Paper-unspecified; configurable for MC dropout
+  input_size: [128, 128, 128]
+  use_gradient_checkpointing: false
+
+diffusion:
+  num_timesteps: 1000
+  sampler: ddpm
+  schedule: cosine_paper_raw # cos^2((pi/2)*(t/T)); set cosine_offset for s=0.008
+  lambda_seg: 1.0
+  lambda_ce: 0.1
+
+uncertainty:
+  mc_passes: 8
+  epistemic_mode: paper_eq7 # Options: paper_eq7, variance, bald
+
+training:
+  epochs: 150
+  batch_size: 2
+  grad_accum_steps: 4 # Effective batch size = 8
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  scheduler: cosine
+  warmup_epochs: 5
+  precision: fp16 # Mixed FP16/FP32 per Table VI
+
+hardware:
+  device: cuda
+  power_budget_watts: 300.0
+  latency_target_seconds: 2.0
+  memory_budget_gb: 24.0

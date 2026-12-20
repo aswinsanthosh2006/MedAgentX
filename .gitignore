@@ -39,6 +39,9 @@ outputs/metrics/*.json
 *.pem
 *credentials*
 
+# Copyrighted / Restricted Reference PDFs
+AGENT-DIFF-X_*.pdf
+
 # System & IDE
 .vscode/
 .idea/
